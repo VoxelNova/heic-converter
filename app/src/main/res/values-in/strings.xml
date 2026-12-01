@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HEIC ke JPG</string>
+    <string name="screen_title">HEIC → JPG</string>
+    <string name="share_target_label">Ubah ke JPG</string>
+    <string name="select_photos">Pilih foto HEIC</string>
+    <string name="convert_n">Ubah %1$d foto</string>
+    <string name="converting_progress">Mengubah %1$d dari %2$d…</string>
+    <string name="quality_label">Kualitas JPG: %1$d%%</string>
+    <string name="quality_hint">Kualitas lebih tinggi berarti file lebih besar. 90–95 adalah keseimbangan terbaik.</string>
+    <string name="keep_exif">Simpan info foto (EXIF)</string>
+    <string name="keep_exif_desc">Tanggal, setelan kamera, dan lokasi</string>
+    <string name="empty_hint">Pilih foto HEIC atau bagikan ke aplikasi ini dari galeri.</string>
+    <string name="done_summary">Selesai: %1$d tersimpan, %2$d gagal</string>
+    <string name="saved_to">Disimpan di %1$s</string>
+    <string name="share_jpgs">Bagikan JPG</string>
+    <string name="share_chooser">Bagikan JPG</string>
+    <string name="clear">Hapus</string>
+    <string name="status_waiting">Menunggu</string>
+    <string name="status_converting">Mengubah…</string>
+    <string name="status_done">Disimpan sebagai %1$s</string>
+    <string name="status_error">Gambar ini tidak dapat diubah</string>
+</resources>

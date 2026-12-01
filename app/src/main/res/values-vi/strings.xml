@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HEIC sang JPG</string>
+    <string name="screen_title">HEIC → JPG</string>
+    <string name="share_target_label">Chuyển sang JPG</string>
+    <string name="select_photos">Chọn ảnh HEIC</string>
+    <string name="convert_n">Chuyển %1$d ảnh</string>
+    <string name="converting_progress">Đang chuyển %1$d/%2$d…</string>
+    <string name="quality_label">Chất lượng JPG: %1$d%%</string>
+    <string name="quality_hint">Chất lượng cao hơn thì tệp lớn hơn. 90–95 là cân bằng nhất.</string>
+    <string name="keep_exif">Giữ thông tin ảnh (EXIF)</string>
+    <string name="keep_exif_desc">Ngày, cài đặt máy ảnh và vị trí</string>
+    <string name="empty_hint">Chọn ảnh HEIC hoặc chia sẻ chúng từ thư viện vào ứng dụng này.</string>
+    <string name="done_summary">Xong: đã lưu %1$d, lỗi %2$d</string>
+    <string name="saved_to">Đã lưu vào %1$s</string>
+    <string name="share_jpgs">Chia sẻ JPG</string>
+    <string name="share_chooser">Chia sẻ JPG</string>
+    <string name="clear">Xóa</string>
+    <string name="status_waiting">Đang chờ</string>
+    <string name="status_converting">Đang chuyển…</string>
+    <string name="status_done">Đã lưu thành %1$s</string>
+    <string name="status_error">Không thể chuyển ảnh này</string>
+</resources>

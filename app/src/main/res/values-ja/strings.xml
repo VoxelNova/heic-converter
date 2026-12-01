@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HEICをJPGに</string>
+    <string name="screen_title">HEIC → JPG</string>
+    <string name="share_target_label">JPGに変換</string>
+    <string name="select_photos">HEIC写真を選ぶ</string>
+    <string name="convert_n">%1$d枚を変換</string>
+    <string name="converting_progress">%2$d枚中%1$d枚目を変換中…</string>
+    <string name="quality_label">JPG画質：%1$d%%</string>
+    <string name="quality_hint">画質が高いほどファイルは大きくなります。90〜95がおすすめです。</string>
+    <string name="keep_exif">写真の情報を保持（EXIF）</string>
+    <string name="keep_exif_desc">撮影日時、カメラ設定、位置情報</string>
+    <string name="empty_hint">HEIC写真を選ぶか、ギャラリーからこのアプリに共有してください。</string>
+    <string name="done_summary">完了：保存 %1$d枚、失敗 %2$d枚</string>
+    <string name="saved_to">%1$s に保存しました</string>
+    <string name="share_jpgs">JPGを共有</string>
+    <string name="share_chooser">JPGを共有</string>
+    <string name="clear">クリア</string>
+    <string name="status_waiting">待機中</string>
+    <string name="status_converting">変換中…</string>
+    <string name="status_done">%1$s として保存</string>
+    <string name="status_error">この画像は変換できません</string>
+</resources>

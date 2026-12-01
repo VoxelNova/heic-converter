@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HEIC转JPG</string>
+    <string name="screen_title">HEIC → JPG</string>
+    <string name="share_target_label">转换为JPG</string>
+    <string name="select_photos">选择HEIC照片</string>
+    <string name="convert_n">转换 %1$d 张照片</string>
+    <string name="converting_progress">正在转换第 %1$d 张，共 %2$d 张…</string>
+    <string name="quality_label">JPG 质量：%1$d%%</string>
+    <string name="quality_hint">质量越高，文件越大。90–95 最均衡。</string>
+    <string name="keep_exif">保留照片信息（EXIF）</string>
+    <string name="keep_exif_desc">日期、相机设置和位置</string>
+    <string name="empty_hint">选择 HEIC 照片，或从相册分享到此应用。</string>
+    <string name="done_summary">完成：已保存 %1$d 张，失败 %2$d 张</string>
+    <string name="saved_to">已保存到 %1$s</string>
+    <string name="share_jpgs">分享JPG</string>
+    <string name="share_chooser">分享JPG</string>
+    <string name="clear">清除</string>
+    <string name="status_waiting">等待中</string>
+    <string name="status_converting">正在转换…</string>
+    <string name="status_done">已保存为 %1$s</string>
+    <string name="status_error">无法转换此图片</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HEIC إلى JPG</string>
+    <string name="screen_title">HEIC → JPG</string>
+    <string name="share_target_label">تحويل إلى JPG</string>
+    <string name="select_photos">اختيار صور HEIC</string>
+    <string name="convert_n">تحويل %1$d صور</string>
+    <string name="converting_progress">جارٍ تحويل %1$d من %2$d…</string>
+    <string name="quality_label">جودة JPG: %1$d%%</string>
+    <string name="quality_hint">الجودة الأعلى تعني ملفات أكبر. أفضل توازن هو 90–95.</string>
+    <string name="keep_exif">الاحتفاظ بمعلومات الصورة (EXIF)</string>
+    <string name="keep_exif_desc">التاريخ وإعدادات الكاميرا والموقع</string>
+    <string name="empty_hint">اختر صور HEIC أو شاركها مع هذا التطبيق من المعرض.</string>
+    <string name="done_summary">تم: حُفظت %1$d، وفشلت %2$d</string>
+    <string name="saved_to">حُفظت في %1$s</string>
+    <string name="share_jpgs">مشاركة JPG</string>
+    <string name="share_chooser">مشاركة JPG</string>
+    <string name="clear">مسح</string>
+    <string name="status_waiting">في الانتظار</string>
+    <string name="status_converting">جارٍ التحويل…</string>
+    <string name="status_done">حُفظت باسم %1$s</string>
+    <string name="status_error">تعذّر تحويل هذه الصورة</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HEIC से JPG</string>
+    <string name="screen_title">HEIC → JPG</string>
+    <string name="share_target_label">JPG में बदलें</string>
+    <string name="select_photos">HEIC फ़ोटो चुनें</string>
+    <string name="convert_n">%1$d फ़ोटो बदलें</string>
+    <string name="converting_progress">%2$d में से %1$d बदली जा रही है…</string>
+    <string name="quality_label">JPG क्वालिटी: %1$d%%</string>
+    <string name="quality_hint">ज़्यादा क्वालिटी से फ़ाइल बड़ी होती है। 90–95 सबसे अच्छा संतुलन है।</string>
+    <string name="keep_exif">फ़ोटो की जानकारी रखें (EXIF)</string>
+    <string name="keep_exif_desc">तारीख, कैमरा सेटिंग और जगह</string>
+    <string name="empty_hint">HEIC फ़ोटो चुनें या गैलरी से इस ऐप पर शेयर करें।</string>
+    <string name="done_summary">हो गया: %1$d सेव हुईं, %2$d विफल</string>
+    <string name="saved_to">%1$s में सेव किया गया</string>
+    <string name="share_jpgs">JPG शेयर करें</string>
+    <string name="share_chooser">JPG शेयर करें</string>
+    <string name="clear">साफ़ करें</string>
+    <string name="status_waiting">इंतज़ार में</string>
+    <string name="status_converting">बदला जा रहा है…</string>
+    <string name="status_done">%1$s के रूप में सेव किया गया</string>
+    <string name="status_error">यह इमेज बदली नहीं जा सकी</string>
+</resources>

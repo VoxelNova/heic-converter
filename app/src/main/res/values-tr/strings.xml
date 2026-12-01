@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HEIC\'ten JPG\'ye</string>
+    <string name="screen_title">HEIC → JPG</string>
+    <string name="share_target_label">JPG\'ye dönüştür</string>
+    <string name="select_photos">HEIC fotoğraf seç</string>
+    <string name="convert_n">%1$d fotoğrafı dönüştür</string>
+    <string name="converting_progress">%1$d / %2$d dönüştürülüyor…</string>
+    <string name="quality_label">JPG kalitesi: %%%1$d</string>
+    <string name="quality_hint">Yüksek kalite daha büyük dosya demektir. En iyi denge 90–95.</string>
+    <string name="keep_exif">Fotoğraf bilgilerini koru (EXIF)</string>
+    <string name="keep_exif_desc">Tarih, kamera ayarları ve konum</string>
+    <string name="empty_hint">HEIC fotoğrafları seçin veya galeriden bu uygulamayla paylaşın.</string>
+    <string name="done_summary">Bitti: %1$d kaydedildi, %2$d başarısız</string>
+    <string name="saved_to">%1$s klasörüne kaydedildi</string>
+    <string name="share_jpgs">JPG paylaş</string>
+    <string name="share_chooser">JPG paylaş</string>
+    <string name="clear">Temizle</string>
+    <string name="status_waiting">Bekliyor</string>
+    <string name="status_converting">Dönüştürülüyor…</string>
+    <string name="status_done">%1$s olarak kaydedildi</string>
+    <string name="status_error">Bu görüntü dönüştürülemiyor</string>
+</resources>

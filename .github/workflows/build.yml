@@ -1,0 +1,119 @@
+name: Build HEIC to JPG
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # JDK 21: required by Robolectric for SDK 36+ tests. Android SDK is preinstalled on the runner.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Check signing secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          missing=""
+          for n in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            [ -z "${!n}" ] && missing="$missing $n"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing GitHub secrets:$missing (Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
+
+      - name: Tests + build (AAB, release APK, debug APK)
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew testDebugUnitTest bundleRelease assembleRelease assembleDebug --stacktrace 2>&1 | tee build.log
+
+      - name: Show build errors in Annotations
+        if: failure()
+        run: |
+          [ -f build.log ] || exit 0
+          grep -E "^e: |error:|What went wrong|FAILED|Caused by:|Exception" build.log \
+            | grep -v "^\s*at " | head -40 | while IFS= read -r line; do
+              echo "::error::${line//%/%25}"
+            done
+          # The line after "What went wrong:" holds the actual reason.
+          grep -A3 "What went wrong" build.log | head -20 | while IFS= read -r line; do
+            [ -n "$line" ] && echo "::error::${line//%/%25}"
+          done
+
+      - name: Sign AAB and release APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          echo "Using build-tools: $BT"
+          mkdir -p out
+
+          AAB=$(ls app/build/outputs/bundle/release/*.aab | head -1)
+          cp "$AAB" out/heic-to-jpg-release.aab
+          jarsigner -keystore "$RUNNER_TEMP/upload.jks" -storepass "$KEYSTORE_PASSWORD" \
+            -keypass "$KEY_PASSWORD" -sigalg SHA256withRSA -digestalg SHA-256 \
+            out/heic-to-jpg-release.aab "$KEY_ALIAS"
+          jarsigner -verify out/heic-to-jpg-release.aab | tee verify.txt
+          grep -q "jar verified" verify.txt || { echo "::error::AAB is not signed"; exit 1; }
+
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          "$BT/zipalign" -f -p 4 "$APK" out/aligned.apk
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/upload.jks" --ks-pass "pass:$KEYSTORE_PASSWORD" \
+            --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEY_PASSWORD" \
+            --out out/heic-to-jpg-release.apk out/aligned.apk
+          "$BT/apksigner" verify --print-certs out/heic-to-jpg-release.apk
+          rm out/aligned.apk
+
+          cp app/build/outputs/apk/debug/*.apk out/heic-to-jpg-test.apk
+
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: google-play-aab
+          path: out/heic-to-jpg-release.aab
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: release-apk
+          path: out/heic-to-jpg-release.apk
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: test-apk
+          path: out/heic-to-jpg-test.apk
+
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: test-reports
+          path: |
+            app/build/reports/tests/
+            build.log
+          if-no-files-found: ignore

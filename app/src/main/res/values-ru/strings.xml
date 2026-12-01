@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HEIC в JPG</string>
+    <string name="screen_title">HEIC → JPG</string>
+    <string name="share_target_label">Конвертировать в JPG</string>
+    <string name="select_photos">Выбрать фото HEIC</string>
+    <string name="convert_n">Конвертировать: %1$d</string>
+    <string name="converting_progress">Конвертация %1$d из %2$d…</string>
+    <string name="quality_label">Качество JPG: %1$d%%</string>
+    <string name="quality_hint">Чем выше качество, тем больше файл. Лучший баланс — 90–95.</string>
+    <string name="keep_exif">Сохранять данные фото (EXIF)</string>
+    <string name="keep_exif_desc">Дата, настройки камеры и место съёмки</string>
+    <string name="empty_hint">Выберите фото HEIC или отправьте их в приложение из галереи через «Поделиться».</string>
+    <string name="done_summary">Готово: сохранено %1$d, ошибок %2$d</string>
+    <string name="saved_to">Сохранено в %1$s</string>
+    <string name="share_jpgs">Поделиться JPG</string>
+    <string name="share_chooser">Поделиться JPG</string>
+    <string name="clear">Очистить</string>
+    <string name="status_waiting">Ожидает</string>
+    <string name="status_converting">Конвертация…</string>
+    <string name="status_done">Сохранено как %1$s</string>
+    <string name="status_error">Не удалось конвертировать это фото</string>
+</resources>

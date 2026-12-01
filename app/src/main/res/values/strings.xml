@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HEIC to JPG</string>
+    <string name="screen_title">HEIC → JPG</string>
+    <string name="share_target_label">Convert to JPG</string>
+    <string name="select_photos">Select HEIC photos</string>
+    <string name="convert_n">Convert %1$d photos</string>
+    <string name="converting_progress">Converting %1$d of %2$d…</string>
+    <string name="quality_label">JPG quality: %1$d%%</string>
+    <string name="quality_hint">Higher quality means bigger files. 90–95 is the best balance.</string>
+    <string name="keep_exif">Keep photo info (EXIF)</string>
+    <string name="keep_exif_desc">Date, camera settings and location</string>
+    <string name="empty_hint">Pick HEIC photos or share them to this app from your gallery.</string>
+    <string name="done_summary">Done: %1$d saved, %2$d failed</string>
+    <string name="saved_to">Saved to %1$s</string>
+    <string name="share_jpgs">Share JPG</string>
+    <string name="share_chooser">Share JPG</string>
+    <string name="clear">Clear</string>
+    <string name="status_waiting">Waiting</string>
+    <string name="status_converting">Converting…</string>
+    <string name="status_done">Saved as %1$s</string>
+    <string name="status_error">Can’t convert this image</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HEIC를 JPG로</string>
+    <string name="screen_title">HEIC → JPG</string>
+    <string name="share_target_label">JPG로 변환</string>
+    <string name="select_photos">HEIC 사진 선택</string>
+    <string name="convert_n">사진 %1$d장 변환</string>
+    <string name="converting_progress">%2$d장 중 %1$d장 변환 중…</string>
+    <string name="quality_label">JPG 화질: %1$d%%</string>
+    <string name="quality_hint">화질이 높을수록 파일이 커집니다. 90~95가 가장 적당합니다.</string>
+    <string name="keep_exif">사진 정보 유지(EXIF)</string>
+    <string name="keep_exif_desc">날짜, 카메라 설정, 위치</string>
+    <string name="empty_hint">HEIC 사진을 선택하거나 갤러리에서 이 앱으로 공유하세요.</string>
+    <string name="done_summary">완료: %1$d장 저장, %2$d장 실패</string>
+    <string name="saved_to">%1$s에 저장됨</string>
+    <string name="share_jpgs">JPG 공유</string>
+    <string name="share_chooser">JPG 공유</string>
+    <string name="clear">지우기</string>
+    <string name="status_waiting">대기 중</string>
+    <string name="status_converting">변환 중…</string>
+    <string name="status_done">%1$s(으)로 저장됨</string>
+    <string name="status_error">이 이미지를 변환할 수 없습니다</string>
+</resources>
