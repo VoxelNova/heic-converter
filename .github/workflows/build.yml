@@ -26,6 +26,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
 
       - name: Check signing secrets
+        id: keys
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -37,8 +38,10 @@ jobs:
             [ -z "${!n}" ] && missing="$missing $n"
           done
           if [ -n "$missing" ]; then
-            echo "::error::Missing GitHub secrets:$missing (Settings → Secrets and variables → Actions)"
-            exit 1
+            echo "::warning::Missing GitHub secrets:$missing — only the test APK will be built (Settings → Secrets and variables → Actions)"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Tests + build (AAB, release APK, debug APK)
@@ -60,7 +63,13 @@ jobs:
             [ -n "$line" ] && echo "::error::${line//%/%25}"
           done
 
+      - name: Collect test APK
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/debug/*.apk out/heic-to-jpg-test.apk
+
       - name: Sign AAB and release APK
+        if: steps.keys.outputs.ok == 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -88,28 +97,28 @@ jobs:
           "$BT/apksigner" verify --print-certs out/heic-to-jpg-release.apk
           rm out/aligned.apk
 
-          cp app/build/outputs/apk/debug/*.apk out/heic-to-jpg-test.apk
-
       - name: Remove keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/upload.jks"
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
+        if: steps.keys.outputs.ok == 'true'
         with:
           name: google-play-aab
           path: out/heic-to-jpg-release.aab
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
+        if: steps.keys.outputs.ok == 'true'
         with:
           name: release-apk
           path: out/heic-to-jpg-release.apk
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: test-apk
           path: out/heic-to-jpg-test.apk
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: test-reports
