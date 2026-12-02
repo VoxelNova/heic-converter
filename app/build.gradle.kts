@@ -114,6 +114,8 @@ dependencies {
     // AdMob: GMA Next-Gen SDK (Google's preferred Android SDK since July 2026) + GDPR consent (UMP)
     implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0")
     implementation("com.google.android.ump:user-messaging-platform:4.0.0")
+    // Ads SDK pulls an old Fragment; ActivityResult APIs need Fragment 1.3+ (lint error otherwise).
+    implementation("androidx.fragment:fragment-ktx:1.8.9")
 
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
