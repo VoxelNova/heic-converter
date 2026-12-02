@@ -76,7 +76,17 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          # Strip spaces/line breaks that can sneak in when pasting secrets.
+          printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n\t' | base64 -d > "$RUNNER_TEMP/upload.jks"
+          KEYSTORE_PASSWORD=$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d ' \r\n\t')
+          KEY_PASSWORD=$(printf '%s' "$KEY_PASSWORD" | tr -d ' \r\n\t')
+          KEY_ALIAS=$(printf '%s' "$KEY_ALIAS" | tr -d ' \r\n\t')
+          echo "Keystore size: $(stat -c %s "$RUNNER_TEMP/upload.jks") bytes, sha256 prefix: $(sha256sum "$RUNNER_TEMP/upload.jks" | cut -c1-12)"
+          echo "Password length: ${#KEYSTORE_PASSWORD}"
+          if ! keytool -list -keystore "$RUNNER_TEMP/upload.jks" -storepass "$KEYSTORE_PASSWORD" >/dev/null 2>&1; then
+            echo "::error::Keystore does not open: KEYSTORE_PASSWORD does not match KEYSTORE_BASE64 (check both secrets in signing-secrets.txt)"
+            exit 1
+          fi
           BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
           echo "Using build-tools: $BT"
           mkdir -p out
