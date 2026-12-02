@@ -1,0 +1,40 @@
+name: Store screenshots
+
+on:
+  workflow_dispatch:
+
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Render screens (Robolectric, English)
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest -PstoreShots=true --tests '*StoreScreenshotTest*' --stacktrace 2>&1 | tee build.log
+
+      - name: Show errors in Annotations
+        if: failure()
+        run: |
+          grep -E "^e: |error:|What went wrong|FAILED|Exception" build.log | grep -v "^\s*at " | head -30 | while IFS= read -r l; do echo "::error::${l//%/%25}"; done
+
+      # Artifacts can't be fetched by Claude, so the PNGs are printed into the log as base64.
+      - name: Print screenshots (base64)
+        run: |
+          for f in app/build/store-shots/*.png; do
+            echo "SHOT_BEGIN $(basename "$f")"
+            base64 "$f"
+            echo "SHOT_END"
+          done
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: store-shots-raw
+          path: app/build/store-shots/

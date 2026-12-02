@@ -84,6 +84,11 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            // ./gradlew testDebugUnitTest -PstoreShots=true renders Play Store screenshots
+            all { test ->
+                test.systemProperty("storeShots", providers.gradleProperty("storeShots").orNull ?: "false")
+                test.systemProperty("storeShotsDir", layout.buildDirectory.dir("store-shots").get().asFile.absolutePath)
+            }
         }
     }
 

@@ -15,23 +15,47 @@ private val Brand = Color(0xFF2F6BFF)
 private val BrandDark = Color(0xFFAFC6FF)
 private val Accent = Color(0xFFFF8A3D)
 
+// Brand colors from the app icon: blue (HEIC) and green (JPG).
 private val Light = lightColorScheme(
     primary = Brand,
+    onPrimary = Color.White,
     secondary = Accent,
-    tertiary = Color(0xFF00A88A),
+    secondaryContainer = Color(0xFFDCE6FF),
+    onSecondaryContainer = Color(0xFF0B2A6B),
+    tertiary = Color(0xFF1FAA4B),
+    background = Color(0xFFF6F8FE),
+    surface = Color(0xFFF6F8FE),
+    surfaceContainerLow = Color(0xFFEFF3FC),
+    surfaceContainer = Color(0xFFEAEFFA),
+    surfaceContainerHigh = Color(0xFFE4EAF7),
+    surfaceContainerHighest = Color(0xFFDEE5F4),
+    surfaceVariant = Color(0xFFDEE5F4),
 )
 private val Dark = darkColorScheme(
     primary = BrandDark,
+    onPrimary = Color(0xFF002A78),
     secondary = Color(0xFFFFB68C),
-    tertiary = Color(0xFF5FDBBE),
+    secondaryContainer = Color(0xFF233A6E),
+    onSecondaryContainer = Color(0xFFDCE6FF),
+    tertiary = Color(0xFF6FDC8C),
+    background = Color(0xFF0E131D),
+    surface = Color(0xFF0E131D),
+    surfaceContainerLow = Color(0xFF151B27),
+    surfaceContainer = Color(0xFF19202D),
+    surfaceContainerHigh = Color(0xFF212938),
+    surfaceContainerHighest = Color(0xFF2B3444),
+    surfaceVariant = Color(0xFF2B3444),
 )
 
 @Composable
-fun HeicTheme(content: @Composable () -> Unit) {
-    val dark = isSystemInDarkTheme()
+fun HeicTheme(
+    dark: Boolean = isSystemInDarkTheme(),
+    dynamicColor: Boolean = true,
+    content: @Composable () -> Unit,
+) {
     val context = LocalContext.current
     val scheme = when {
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
             if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         dark -> Dark
         else -> Light
