@@ -13,8 +13,13 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.voxelnova.heicconverter.ads.AdsManager
 import com.voxelnova.heicconverter.ui.HeicTheme
 import com.voxelnova.heicconverter.ui.MainScreen
 
@@ -41,6 +46,18 @@ class MainActivity : ComponentActivity() {
             HeicTheme {
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 val settings by viewModel.settings.collectAsStateWithLifecycle()
+                val privacyRequired by AdsManager.privacyOptionsRequired.collectAsStateWithLifecycle()
+                val adStatus by AdsManager.debugStatus.collectAsStateWithLifecycle()
+
+                // Ad only in a natural pause: right after a batch has finished.
+                var wasRunning by remember { mutableStateOf(false) }
+                LaunchedEffect(state.running) {
+                    if (wasRunning && !state.running && state.doneCount > 0) {
+                        AdsManager.onNaturalPause(this@MainActivity)
+                    }
+                    wasRunning = state.running
+                }
+
                 MainScreen(
                     state = state,
                     settings = settings,
@@ -50,9 +67,13 @@ class MainActivity : ComponentActivity() {
                     onShare = { share(state.outputs) },
                     onQuality = viewModel::setQuality,
                     onKeepExif = viewModel::setKeepExif,
+                    privacyRequired = privacyRequired,
+                    onPrivacy = { AdsManager.showPrivacyOptions(this@MainActivity) },
+                    adDebugStatus = if (BuildConfig.DEBUG) adStatus else null,
                 )
             }
         }
+        AdsManager.start(this)
     }
 
     override fun onNewIntent(intent: Intent) {

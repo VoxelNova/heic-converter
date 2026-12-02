@@ -20,4 +20,5 @@
     <string name="status_converting">Converting…</string>
     <string name="status_done">Saved as %1$s</string>
     <string name="status_error">Can’t convert this image</string>
+    <string name="privacy_settings">Ad privacy settings</string>
 </resources>

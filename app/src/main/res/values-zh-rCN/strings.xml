@@ -20,4 +20,5 @@
     <string name="status_converting">正在转换…</string>
     <string name="status_done">已保存为 %1$s</string>
     <string name="status_error">无法转换此图片</string>
+    <string name="privacy_settings">广告隐私设置</string>
 </resources>

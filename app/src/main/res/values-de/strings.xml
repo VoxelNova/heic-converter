@@ -20,4 +20,5 @@
     <string name="status_converting">Wird umgewandelt…</string>
     <string name="status_done">Gespeichert als %1$s</string>
     <string name="status_error">Dieses Bild kann nicht umgewandelt werden</string>
+    <string name="privacy_settings">Werbe- und Datenschutzeinstellungen</string>
 </resources>

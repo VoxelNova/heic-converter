@@ -26,6 +26,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -58,6 +59,9 @@ fun MainScreen(
     onShare: () -> Unit,
     onQuality: (Int) -> Unit,
     onKeepExif: (Boolean) -> Unit,
+    privacyRequired: Boolean = false,
+    onPrivacy: () -> Unit = {},
+    adDebugStatus: String? = null,
 ) {
     Scaffold(
         topBar = { CenterAlignedTopAppBar(title = { Text(stringResource(R.string.screen_title)) }) },
@@ -85,6 +89,24 @@ fun MainScreen(
                 }
             } else {
                 items(state.items, key = { it.id }) { ItemRow(it) }
+            }
+            if (privacyRequired) {
+                item {
+                    TextButton(onClick = onPrivacy, modifier = Modifier.fillMaxWidth().testTag("privacy")) {
+                        Text(stringResource(R.string.privacy_settings))
+                    }
+                }
+            }
+            if (adDebugStatus != null) {
+                item {
+                    Text(
+                        "DEBUG · $adDebugStatus",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.outline,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
+                }
             }
         }
     }

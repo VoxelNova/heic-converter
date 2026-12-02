@@ -20,4 +20,5 @@
     <string name="status_converting">جارٍ التحويل…</string>
     <string name="status_done">حُفظت باسم %1$s</string>
     <string name="status_error">تعذّر تحويل هذه الصورة</string>
+    <string name="privacy_settings">إعدادات خصوصية الإعلانات</string>
 </resources>

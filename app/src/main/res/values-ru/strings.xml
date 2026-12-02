@@ -20,4 +20,5 @@
     <string name="status_converting">Конвертация…</string>
     <string name="status_done">Сохранено как %1$s</string>
     <string name="status_error">Не удалось конвертировать это фото</string>
+    <string name="privacy_settings">Настройки рекламы и конфиденциальности</string>
 </resources>

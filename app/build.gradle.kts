@@ -8,6 +8,14 @@ plugins {
 // versionCode grows automatically with every GitHub Actions run.
 val buildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
 
+// AdMob: Google test IDs are used until real IDs are written to gradle.properties.
+// The test APK (debug) ALWAYS uses test IDs.
+val testAdmobAppId = "ca-app-pub-3940256099942544~3347511713"
+val testInterstitialId = "ca-app-pub-3940256099942544/1033173712"
+fun prop(name: String) = providers.gradleProperty(name).orNull?.trim().orEmpty()
+val releaseAdmobAppId = prop("ADMOB_APP_ID").ifEmpty { testAdmobAppId }
+val releaseInterstitialId = prop("ADMOB_INTERSTITIAL_ID").ifEmpty { testInterstitialId }
+
 android {
     namespace = "com.voxelnova.heicconverter"
 
@@ -42,6 +50,9 @@ android {
 
     buildTypes {
         release {
+            manifestPlaceholders["admobAppId"] = releaseAdmobAppId
+            buildConfigField("String", "ADMOB_APP_ID", "\"$releaseAdmobAppId\"")
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$releaseInterstitialId\"")
             // Release is signed in a separate CI step (jarsigner / apksigner).
             isMinifyEnabled = true
             isShrinkResources = true
@@ -51,6 +62,9 @@ android {
             )
         }
         debug {
+            manifestPlaceholders["admobAppId"] = testAdmobAppId
+            buildConfigField("String", "ADMOB_APP_ID", "\"$testAdmobAppId\"")
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$testInterstitialId\"")
             signingConfig = signingConfigs.getByName("debug")
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
@@ -64,6 +78,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     testOptions {
@@ -95,6 +110,10 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
     implementation("androidx.exifinterface:exifinterface:1.4.2")
     implementation("androidx.datastore:datastore-preferences:1.3.0")
+
+    // AdMob: GMA Next-Gen SDK (Google's preferred Android SDK since July 2026) + GDPR consent (UMP)
+    implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0")
+    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
 
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")

@@ -20,4 +20,5 @@
     <string name="status_converting">बदला जा रहा है…</string>
     <string name="status_done">%1$s के रूप में सेव किया गया</string>
     <string name="status_error">यह इमेज बदली नहीं जा सकी</string>
+    <string name="privacy_settings">विज्ञापन गोपनीयता सेटिंग</string>
 </resources>

@@ -14,6 +14,11 @@
         android:enableOnBackInvokedCallback="true"
         android:theme="@style/Theme.HeicConverter">
 
+        <!-- AdMob App ID (needed by the GDPR consent SDK). Test ID in the test APK. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
